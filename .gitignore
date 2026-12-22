@@ -1,0 +1,8 @@
+.DS_Store
+*.tmp*
+
+# Not allowed to be shared here, see the README files of the folders.
+/images/few-photos/*
+!/images/few-photos/README.md
+/sensors/activity/*
+!/sensors/activity/README.md

@@ -24,7 +24,7 @@ On test data that the networks have not seen. The settings were chosen once and 
 | images/few-photos | 94.1 % right | 45.8 %, most frequent class of the training data | works |
 | sequences/bike-demand | off by 37 bikes | off by 76, same hour one week before | works |
 | sensors/machine-faults | 85.3 % right | 46.8 %, mean and strength of the signal | works |
-| sensors/activity | 93.5 % right | 72.7 %, mean and strength of the signals | works |
+| sensors/activity | 93.4 % right | 72.7 %, mean and strength of the signals | works |
 | text/reviews | 84.1 % right | 81.1 %, counting words (naive Bayes) | small gain |
 | text/fairy-tales | 56.9 % right | 60.9 %, counting what follows the last 7 characters | **does not pay off** |
 
@@ -36,17 +36,17 @@ On test data that the networks have not seen. The settings were chosen once and 
 
 Measured on an Apple M4 with Go 1.27. Training uses all cores, a prediction is for one sample on one core. PyTorch 2.8 trains the same architectures with the same batches and number of steps, with one or four threads, whichever is faster.
 
-| Use case | Training | with SIMD | PyTorch | Prediction | with SIMD | PyTorch |
+| Use case | Training | without assembly | PyTorch | Prediction | without assembly | PyTorch |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| images/digits | 6.2 s | 5.2 s | 6.7 s | 58 µs | 49 µs | 59 µs |
-| images/few-photos | 8.1 s | 5.3 s | | 146 ms | 96 ms | 11 ms |
-| sequences/bike-demand | 5.1 s | 4.3 s | 7.5 s | 49 µs | 48 µs | 152 µs |
-| sensors/machine-faults | 2.4 s | 1.8 s | 2.5 s | 52 µs | 38 µs | 47 µs |
-| sensors/activity | 6.0 s | 4.4 s | 6.8 s | 58 µs | 43 µs | 50 µs |
-| text/reviews | 0.9 s | 0.8 s | 1.5 s | 17 µs | 13 µs | 23 µs |
-| text/fairy-tales | 42 s | 34 s | 14 s | 970 µs | 803 µs | 245 µs |
+| images/digits | 3.8 s | 6.0 s | 6.7 s | 25 µs | 51 µs | 59 µs |
+| images/few-photos | 2.9 s | 7.5 s | | 54 ms | 139 ms | 11 ms |
+| sequences/bike-demand | 3.2 s | 4.5 s | 7.5 s | 36 µs | 46 µs | 152 µs |
+| sensors/machine-faults | 1.2 s | 2.1 s | 2.5 s | 15 µs | 47 µs | 47 µs |
+| sensors/activity | 3.1 s | 5.5 s | 6.8 s | 19 µs | 60 µs | 50 µs |
+| text/reviews | 0.6 s | 0.9 s | 1.5 s | 6 µs | 15 µs | 23 µs |
+| text/fairy-tales | 29 s | 43 s | 14 s | 590 µs | 1000 µs | 245 µs |
 
-Small networks are as fast as in PyTorch or faster. Large ones are not: ResNet-18 takes 13 times as long for a photo and the transformer three times as long to train, because PyTorch uses libraries written for the processor. "With SIMD" is a build with `GOEXPERIMENT=simd`.
+Small networks train about twice as fast as in PyTorch. Large ones do not: ResNet-18 takes 5 times as long for a photo and the transformer twice as long to train. "Without assembly" is a build with `-tags purego`, as on processors for which gopher-deep has no kernels.
 
 ## Using the data
 
@@ -66,7 +66,7 @@ Add names such as `text/reviews` to the first command to run only these. Both ta
 
 The script checks that the files are the ones used here. They are not part of this repository because the license of the photos is unclear and that of the sensor data contradicts itself; the README of each folder explains it.
 
-Every score above comes out exactly the same again on the same type of computer, because all seeds are fixed. What the results say about gopher-deep, and what not, is in its guide on [results](https://github.com/breskos/gopher-deep/blob/main/docs/results.md).
+Every score above comes out the same again on the same type of computer, because all seeds are fixed. What the results say about gopher-deep, and what not, is in its guide on [results](https://github.com/breskos/gopher-deep/blob/main/docs/results.md).
 
 The code in `internal/usecases` is a good starting point for your own data.
 

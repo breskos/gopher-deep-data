@@ -4,6 +4,7 @@
 #
 #   ./fetch.sh photos     images/few-photos: 47 MB of photos, 47 MB of weights
 #   ./fetch.sh activity   sensors/activity: 61 MB
+#   ./fetch.sh cifar10    images/cifar10: 162 MB
 #
 # Read the README of the folder first: it names the source and the license.
 set -eu
@@ -52,10 +53,18 @@ activity() {
 	rm -rf unpacked.tmp activity.tmp.zip
 }
 
+cifar10() {
+	cd images/cifar10
+	get https://www.cs.toronto.edu/~kriz/cifar-10-binary.tar.gz cifar10.tmp.tar.gz
+	verify cifar10.tmp.tar.gz c4a38c50a1bc5f3a1c5537f2155ab9d68f9f25eb1ed8d9ddda3db29a59bca1dd
+	tar -xzf cifar10.tmp.tar.gz --strip-components 1
+	rm -f readme.html cifar10.tmp.tar.gz
+}
+
 case "${1:-}" in
-photos | activity) "$1" ;;
+photos | activity | cifar10) "$1" ;;
 *)
-	echo "usage: ./fetch.sh photos | activity" >&2
+	echo "usage: ./fetch.sh photos | activity | cifar10" >&2
 	exit 2
 	;;
 esac

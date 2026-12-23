@@ -6,3 +6,5 @@
 !/images/few-photos/README.md
 /sensors/activity/*
 !/sensors/activity/README.md
+/images/cifar10/*
+!/images/cifar10/README.md

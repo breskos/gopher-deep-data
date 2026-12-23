@@ -28,6 +28,7 @@ On test data that the networks have not seen. The settings were chosen once and 
 | text/reviews | 84.1 % right | 81.1 %, counting words (naive Bayes) | small gain |
 | text/fairy-tales | 56.9 % right | 60.9 %, counting what follows the last 7 characters | **does not pay off** |
 
+- **Few photos:** 144 of 153 are right. With so few test photos, the true value can be anywhere between 89 % and 97 %.
 - **Reviews:** with 2,386 short sentences, a network can learn little more than which words are positive. The test has 593 sentences, so a difference of three points can partly be luck.
 - **Fairy tales:** half a million characters are not enough for a transformer. Five times the parameters and three minutes of training do not change that: on a part of the training text, 59.7 % against 61.4 % for counting. It writes lines that look like a tale but make no sense: *"Once upon a time with his father. And he could not it was daughter, and said: 'The morning more the forest than carried the fire"*.
 
@@ -56,7 +57,18 @@ go run ./internal/cmd/usecases -data ../gopher-deep-data
 GOPHER_DEEP_DATA=$PWD/../gopher-deep-data go test -v ./internal/usecases
 ```
 
-Add names such as `text/reviews` to the first command to run only these. Both take about two minutes and skip the two use cases that need a download until the files are there; the README of the folder says where to get them. The code in `internal/usecases` is a good starting point for your own data.
+Add names such as `text/reviews` to the first command to run only these. Both take about two minutes and skip the two use cases that need a download until the files are there:
+
+```bash
+./fetch.sh photos     # 94 MB, for images/few-photos
+./fetch.sh activity   # 61 MB, for sensors/activity
+```
+
+The script checks that the files are the ones used here. They are not part of this repository because the license of the photos is unclear and that of the sensor data contradicts itself; the README of each folder explains it.
+
+Every score above comes out exactly the same again on the same type of computer, because all seeds are fixed. What the results say about gopher-deep, and what not, is in its guide on [results](https://github.com/breskos/gopher-deep/blob/main/docs/results.md).
+
+The code in `internal/usecases` is a good starting point for your own data.
 
 ## Reproducing the files
 

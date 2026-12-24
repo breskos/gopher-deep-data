@@ -26,10 +26,10 @@ On test data that the networks have not seen. The settings were chosen once and 
 | images/few-photos | 94.1 % right | 45.8 %, most frequent class of the training data | works |
 | images/cifar10 | 90.1 % right | 27.7 %, most similar mean image | works |
 | sequences/bike-demand | off by 37 bikes | off by 76, same hour one week before | works |
-| sensors/machine-faults | 85.3 % right | 46.8 %, mean and strength of the signal | works |
+| sensors/machine-faults | 85.5 % right | 46.8 %, mean and strength of the signal | works |
 | sensors/machine-faults/unusual | 82.5 % of pairs in the right order | 80.6 %, strength of the signal | small gain |
-| sensors/activity | 93.4 % right | 72.7 %, mean and strength of the signals | works |
-| text/reviews | 84.1 % right | 81.1 %, counting words (naive Bayes) | small gain |
+| sensors/activity | 93.1 % right | 72.7 %, mean and strength of the signals | works |
+| text/reviews | 84.5 % right | 81.1 %, counting words (naive Bayes) | small gain |
 | text/fairy-tales | 56.9 % right | 60.9 %, counting what follows the last 7 characters | **does not pay off** |
 
 - **Few photos:** 144 of 153 are right. With so few test photos, the true value can be anywhere between 89 % and 97 %.

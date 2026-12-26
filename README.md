@@ -28,7 +28,7 @@ On test data that the networks have not seen. The settings were chosen once and 
 | sequences/bike-demand | off by 37 bikes | off by 76, same hour one week before | works |
 | sensors/machine-faults | 85.5 % right | 46.8 %, mean and strength of the signal | works |
 | sensors/machine-faults/unusual | 82.5 % of pairs in the right order | 80.6 %, strength of the signal | small gain |
-| sensors/activity | 93.1 % right | 72.7 %, mean and strength of the signals | works |
+| sensors/activity | 93.3 % right | 72.7 %, mean and strength of the signals | works |
 | text/reviews | 84.5 % right | 81.1 %, counting words (naive Bayes) | small gain |
 | text/fairy-tales | 56.9 % right | 60.9 %, counting what follows the last 7 characters | **does not pay off** |
 
@@ -39,18 +39,18 @@ On test data that the networks have not seen. The settings were chosen once and 
 
 ## Speed
 
-Measured on an Apple M4 with Go 1.27. Training uses all cores, a prediction is for one sample on one core. "Without assembly" is a build with `-tags purego`, as on processors for which gopher-deep has no kernels.
+Measured with gopher-deep 1.27 and Go 1.27 on an Apple M4. Training uses all cores, a prediction is for one sample on one core. "Without assembly" is a build with `-tags purego`, which is the speed on processors for which gopher-deep has no kernels. Times vary by 10 to 20 % between runs.
 
 | Use case | Training | without assembly | Prediction | without assembly |
 | --- | ---: | ---: | ---: | ---: |
-| images/digits | 3.8 s | 6.0 s | 25 µs | 51 µs |
-| images/few-photos | 2.9 s | 7.5 s | 54 ms | 139 ms |
+| images/digits | 3.1 s | 3.6 s | 33 µs | 50 µs |
+| images/few-photos | 2.8 s | 9.0 s | 24 ms | 146 ms |
 | images/cifar10 | 59 min | | 1.5 ms | |
-| sequences/bike-demand | 3.2 s | 4.5 s | 36 µs | 46 µs |
-| sensors/machine-faults | 1.2 s | 2.1 s | 15 µs | 47 µs |
-| sensors/activity | 3.1 s | 5.5 s | 19 µs | 60 µs |
-| text/reviews | 0.6 s | 0.9 s | 6 µs | 15 µs |
-| text/fairy-tales | 29 s | 43 s | 590 µs | 1000 µs |
+| sequences/bike-demand | 4.7 s | 4.6 s | 156 µs | 39 µs |
+| sensors/machine-faults | 0.5 s | 1.9 s | 19 µs | 53 µs |
+| sensors/activity | 2.8 s | 4.3 s | 21 µs | 59 µs |
+| text/reviews | 0.6 s | 0.6 s | 8 µs | 17 µs |
+| text/fairy-tales | 14 s | 34 s | 385 µs | 745 µs |
 
 ## Using the data
 
@@ -87,6 +87,6 @@ go run ./internal/cmd/gendata -out ../gopher-deep-data -bikes hour.csv -reviews 
 
 Without the last three flags, it writes only the generated data. All seeds are fixed.
 
-## Licence
+## License
 
 The generated data is under the Apache License 2.0, see [LICENSE](LICENSE). Bike demand and reviews are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), the fairy tales are in the public domain in the United States. The README of each folder names the source and all changes.
